@@ -166,6 +166,31 @@ SpecRoFormer 是对以下开源代码的修改与扩展版本：
 
 ---
 
+## 模型权重
+
+我们在 `data/model/` 下提供两个版本的 SpecRoFormer 训练模型权重，分别对应两种数据设置：
+
+| 文件夹（位于 `data/model/` 下） | 说明 |
+| --- | --- |
+| `...-bs512-before_dedup/` | 在**去重前**的训练集上训练的模型权重。 |
+| `...-bs512-after_dedup/` | 在**按 InChIKey 级别去重后**的训练集上训练的模型权重。 |
+
+> **完整文件夹名：** 上表中的 `...` 代表两版共享的模型名
+> `SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512`。
+> 因此两个文件夹的完整路径为：
+>
+> - `data/model/SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512-before_dedup/`
+> - `data/model/SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512-after_dedup/`
+
+> ⚠️ **重要：** 文件夹名中的 `-before_dedup` / `-after_dedup` 后缀仅用于区分两个版本。使用权重前，请**在你要使用的文件夹名基础上去掉对应后缀**（即从现有文件夹名中删除 `-before_dedup` 或 `-after_dedup`），同时保留前面的完整模型名。例如：
+>
+> - `SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512-before_dedup/` → `SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512/`
+> - `SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512-after_dedup/` → `SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512/`
+>
+> 如需同时保留两个版本，请确保同一时间只有你打算使用的那一版去掉了后缀。
+
+---
+
 ## 复现与支持
 
 我们已尽力整理代码、补充标准注释，并对公布的版本进行了测试，确认其可以正常运行。
