@@ -166,6 +166,31 @@ Core method, training, evaluation, and data cleaning pipeline are all included a
 
 ---
 
+## Model weights
+
+We provide two versions of the trained SpecRoFormer model weights under `data/model/`, corresponding to the two data settings:
+
+| Folder (under `data/model/`) | Description |
+| --- | --- |
+| `...-bs512-before_dedup/` | Model weights trained on the training set **before deduplication**. |
+| `...-bs512-after_dedup/` | Model weights trained on the training set **after deduplication at the InChIKey-level** . |
+
+> **Full folder names:** The `...` stands for the shared model name
+> `SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512`.
+> So the two folders are:
+>
+> - `data/model/SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512-before_dedup/`
+> - `data/model/SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512-after_dedup/`
+
+> ⚠️ **Important:** The folder names carry a `-before_dedup` / `-after_dedup` suffix only to distinguish the two versions. Before using the weights, **remove the corresponding suffix from the folder name you intend to use** (i.e. delete `-before_dedup` or `-after_dedup` from the existing folder name), while keeping the full model name in front. For example:
+>
+> - `SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512-before_dedup/` → `SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512/`
+> - `SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512-after_dedup/` → `SpecRoFormer-transformer-SupConWithTanimotoLoss-AugmentationPlus-bs512/`
+>
+> If you want to keep both versions, make sure only the version you intend to use has the suffix removed at a time.
+
+---
+
 ## Reproducibility and Support
 
 We have made our best effort to organize the code, provide standard comments/docstrings throughout, and test the released version to confirm that it runs as expected.
@@ -173,6 +198,8 @@ We have made our best effort to organize the code, provide standard comments/doc
 That said, if you encounter errors during reproduction, they are most likely caused by differences in environment configuration or package/function versions, or by other issues we did not anticipate. We cannot exhaustively enumerate every possible case or provide a fix for each of them, and we appreciate your understanding.
 
 If this work is helpful for your own experiments, we would be grateful if you could cite it.
+
+---
 
 ## Citation
 
